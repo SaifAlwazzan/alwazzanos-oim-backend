@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: alwazzanos-oim-backend
+    env: node
+    buildCommand: npm install && npx prisma generate && npm run build
+    startCommand: npx prisma migrate deploy && node dist/index.js
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 4100
+      - key: DATABASE_URL
+        fromDatabase:
+          name: alwazzanos-oim-db
+          property: connectionString
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRES_IN
+        value: 7d
+      - key: CORS_ORIGIN
+        value: https://alwazzanos.com
+
+databases:
+  - name: alwazzanos-oim-db
+    databaseName: oim
+    user: alwazzanos
